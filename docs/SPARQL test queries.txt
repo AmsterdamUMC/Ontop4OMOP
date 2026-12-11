@@ -1,5 +1,5 @@
 PREFIX : <http://example.org/omop/>
-PREFIX omop: <http://www.ohdsi.org/omop#>
+PREFIX omop: <https://w3id.org/omop/ontology/>
 
 SELECT ?person
 WHERE {
@@ -12,14 +12,14 @@ LIMIT 20
 
 
 PREFIX : <http://example.org/omop/>
-PREFIX omop: <http://www.ohdsi.org/omop#>
+PREFIX omop: <https://w3id.org/omop/ontology/>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
 SELECT ?person ?genderConcept ?birthYear
 WHERE {
   ?person a omop:Person .
-  OPTIONAL { ?person omop:hasGenderConcept ?genderConcept . }
-  OPTIONAL { ?person omop:yearOfBirth ?birthYear . }
+  OPTIONAL { ?person omop:has_gender ?genderConcept . }
+  OPTIONAL { ?person omop:year_of_birth ?birthYear . }
 }
 LIMIT 20
 
@@ -29,12 +29,12 @@ LIMIT 20
 
 
 PREFIX : <http://example.org/omop/>
-PREFIX omop: <http://www.ohdsi.org/omop#>
+PREFIX omop: <https://w3id.org/omop/ontology/>
 
 SELECT ?person ?visit
 WHERE {
   ?visit a omop:VisitOccurrence .
-  ?visit omop:person ?person .
+  ?person omop:has_visit_occurrence ?visit .
 }
 LIMIT 20
 
@@ -43,13 +43,13 @@ LIMIT 20
 
 
 PREFIX : <http://example.org/omop/>
-PREFIX omop: <http://www.ohdsi.org/omop#>
+PREFIX omop: <https://w3id.org/omop/ontology/>
 
 SELECT ?person ?visit ?visitConcept
 WHERE {
   ?visit a omop:VisitOccurrence .
-  ?visit omop:person ?person .
-  OPTIONAL { ?visit omop:visitConcept ?visitConcept . }
+  ?person omop:has_visit_occurrence ?visit .
+  OPTIONAL { ?visit omop:has_concept ?visitConcept . }
 }
 LIMIT 20
 
@@ -58,11 +58,11 @@ LIMIT 20
 
 
 PREFIX : <http://example.org/omop/>
-PREFIX omop: <http://www.ohdsi.org/omop#>
+PREFIX omop: <https://w3id.org/omop/ontology/>
 
 SELECT ?condition ?concept
 WHERE {
   ?condition a omop:ConditionOccurrence .
-  ?condition omop:conditionConcept ?concept .
+  ?condition omop:has_concept ?concept .
 }
 LIMIT 20
