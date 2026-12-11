@@ -17,21 +17,21 @@ LIMIT 10
 
 
 PREFIX fhir: <http://hl7.org/fhir/>
-PREFIX omop: <http://www.ohdsi.org/omop#>
+PREFIX omop: <https://w3id.org/omop/ontology/>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
 # FHIR MedicationStatements with their RxNorm code, joined to the OMOP concept name.
 # fhir:medicationCodeableConcept holds the RxNorm code (concept.concept_code),
-# not the OMOP concept_id; the OMOP concept is linked through omop:drugConcept.
+# not the OMOP concept_id; the OMOP concept is linked through omop:has_concept.
 SELECT ?medicationStatement ?patient ?rxnormCode ?conceptName ?startDate
 WHERE {
   ?medicationStatement a fhir:MedicationStatement ;
                        fhir:subject ?patient ;
                        fhir:medicationCodeableConcept ?rxnormCode ;
                        fhir:system <http://www.nlm.nih.gov/research/umls/rxnorm> ;
-                       omop:drugConcept ?concept ;
+                       omop:has_concept ?concept ;
                        fhir:effectiveDateTime ?startDate .
 
-  ?concept omop:conceptName ?conceptName .
+  ?concept omop:name ?conceptName .
 }
 LIMIT 20

@@ -72,6 +72,6 @@ Endpoint: http://localhost:8081/sparql
 ## 7️⃣ Test Query
 
 SELECT (COUNT(?p) AS ?count) WHERE { ?p a
-<http://www.ohdsi.org/omop#Person> }
+<https://w3id.org/omop/ontology/Person> }
 
 If this returns a number, the setup works.

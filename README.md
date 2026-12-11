@@ -57,7 +57,7 @@ Open: http://localhost:8081
 ## Example SPARQL Query
 
 SELECT (COUNT(?p) AS ?count) WHERE { ?p a
-<http://www.ohdsi.org/omop#Person> }
+<https://w3id.org/omop/ontology/Person> }
 
 ------------------------------------------------------------------------
 
