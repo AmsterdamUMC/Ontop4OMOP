@@ -98,11 +98,20 @@ source         SELECT condition_occurrence_id, person_id, condition_concept_id
 mappingId      fhir_medicationstatement
 target         fhir:MedicationStatement/{drug_exposure_id} a fhir:MedicationStatement ;
                fhir:subject fhir:Patient/{person_id} ;
-               fhir:medicationCodeableConcept "{drug_concept_id}" ;
-               fhir:system <http://www.nlm.nih.gov/research/umls/rxnorm> ;
+               fhir:medicationCodeableConcept "{source_code}" ;
+               fhir:system <{code_system}> ;
+               omop:drugConcept :concept/{drug_concept_id} ;
                fhir:effectiveDateTime "{drug_exposure_start_date}"^^xsd:date .
-source         SELECT drug_exposure_id, person_id, drug_concept_id, drug_exposure_start_date
-               FROM drug_exposure ;
+source         SELECT d.drug_exposure_id, d.person_id, d.drug_concept_id,
+                      c.concept_code AS source_code,
+                      CASE c.vocabulary_id
+                        WHEN 'RxNorm' THEN 'http://www.nlm.nih.gov/research/umls/rxnorm'
+                        WHEN 'CVX'    THEN 'http://hl7.org/fhir/sid/cvx'
+                      END AS code_system,
+                      d.drug_exposure_start_date
+               FROM drug_exposure d
+               JOIN concept c ON c.concept_id = d.drug_concept_id
+               WHERE c.vocabulary_id IN ('RxNorm', 'CVX') ;
 
 mappingId      fhir_observation
 target         fhir:Observation/{measurement_id} a fhir:Observation ;
