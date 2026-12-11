@@ -6,8 +6,8 @@ WHERE {
                        fhir:medicationCodeableConcept ?rxnormCode ;
                        fhir:effectiveDateTime ?startDate .
 
-  # Filter on RxNorm codes (optional)
-  FILTER (datatype(?startDate) = xsd:date)
+  # Only RxNorm-coded statements (vaccines use CVX)
+  ?medicationStatement fhir:system <http://www.nlm.nih.gov/research/umls/rxnorm> .
 }
 LIMIT 10
 
@@ -17,23 +17,21 @@ LIMIT 10
 
 
 PREFIX fhir: <http://hl7.org/fhir/>
+PREFIX omop: <http://www.ohdsi.org/omop#>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
+# FHIR MedicationStatements with their RxNorm code, joined to the OMOP concept name.
+# fhir:medicationCodeableConcept holds the RxNorm code (concept.concept_code),
+# not the OMOP concept_id; the OMOP concept is linked through omop:drugConcept.
 SELECT ?medicationStatement ?patient ?rxnormCode ?conceptName ?startDate
 WHERE {
-  # FHIR MedicationStatement from the obda file
   ?medicationStatement a fhir:MedicationStatement ;
                        fhir:subject ?patient ;
                        fhir:medicationCodeableConcept ?rxnormCode ;
+                       fhir:system <http://www.nlm.nih.gov/research/umls/rxnorm> ;
+                       omop:drugConcept ?concept ;
                        fhir:effectiveDateTime ?startDate .
 
-  # Join OMOP concept table with drug_concept_id
-  ?concept a <http://www.ohdsi.org/omop#Concept> ;
-           <http://www.ohdsi.org/omop#conceptId> ?rxnormCode ;
-           <http://www.ohdsi.org/omop#conceptName> ?conceptName .
-
-  # Optional: only show RxNorm codes
-  FILTER regex(str(?rxnormCode), "^[0-9]+$")
+  ?concept omop:conceptName ?conceptName .
 }
 LIMIT 20
-
